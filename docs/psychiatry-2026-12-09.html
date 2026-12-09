@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Psychiatry Brain &middot; 精神醫學文獻日報 &middot; 2026年12月9日</title>
+<meta name="description" content="2026年12月9日 精神醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Psychiatry Brain &middot; 精神醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月9日</span>
+        <span class="badge badge-count">📊 28 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於跨性別精神疾病神經生物學基礎、代謝通路在酒精使用與老化中的作用、以及心理社群介入在危機預防與症狀管理中的臨床效能。特別是跨性群 cortical thickness 共性與個體代謝差異成為研究熱點，同時針對 PSTD 與生物老化、飲食禁食對皮質 excitability 的影響以及新興神經調控技術（如 tDCS、 psychedelics）的機制研究也極具臨床轉譯潛力。另外，早期逆境對腸腦軸及線粒體功能的影響為未來治療提供了新視角。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Cross-disorder convergence of cortical thickness alterations across neuropsychiatric conditions.</h3>
+          <p class="journal-source">Biological psychiatry &middot; Cross-disorder convergence of cortical thickness alterations across neuropsychiatric conditions.</p>
+          <p>揭示憂鬱、雙相、精神分裂等五大精神疾病在皮質厚度上的空間模式高度重疊，指出預frontal 極、伏區等區域作為共性易感區，為精神疾病研究提供共性病理生物學標誌。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">7,366 名患有 ADHD、ANX、ASD、BD、MDD、INS、OCD、SCA、SCZ、SUD 的患者與 7,338 名健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性 mega-analysis）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">患者 vs. 健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">證明跨性別精神疾病皮質厚度有顯著共性，主要反映皮質薄化，並與嗜油血GABA_A α5 受體分佈對應</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">精神分裂症</span><span class="tag">雙相情緒障礙</span><span class="tag">跨性群精神醫學</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148808/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🍷</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Quantifying Ethanol Metabolism by the Human Brain In Vivo with 13C Magnetic Resonance Spectroscopy.</h3>
+          <p class="journal-source">Biological psychiatry &middot; Quantifying Ethanol Metabolism by the Human Brain In Vivo with 13C Magnetic Resonance Spectroscopy.</p>
+          <p>證實人類星狀細胞可氧化酒精產生神經毒性乙醛，重飲群星狀細胞氧化率顯著高於輕飲群，提供直接證據解釋酒精對大腦的神經毒性機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">18 名當前飲酒成年人（含 33% 女性，44% 有近 60 天暴飲史）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">靜脈給予 [1,2-13C2]乙酸與 [2-13C]酒精</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">重飲組 vs. 輕飲組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">證實人類星狀細胞氧化酒精，重飲者星狀細胞氧化率更高，關聯酒精相關神經毒性與飲酒行為</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">酒精使用障礙</span><span class="tag">神經代謝</span><span class="tag">13C-NMR</span><span class="tag">酒精神經毒性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148807/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">📜</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Psychiatric advance directives at the transition to adult mental health care.</h3>
+          <p class="journal-source">The lancet. Psychiatry &middot; Psychiatric advance directives at the transition to adult mental health care.</p>
+          <p>論述未成年期精神預先指示的重要性，主張年齡門檻 18 年應基於決策能力而非固定年齡，提出以發展為導向、以家庭為支撐的分級方案，以解決轉診時期強制收治與限制性決定的問題。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">青少年及年輕成人，特別是有嚴重精神疾病風險者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">精神預先指示 / crisis planning</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">成人 vs. 青少年服務限制</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主張重視預先指示過程而非僅在於法律文件，以降低轉診時期的強制收治率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">兒少精神醫學</span><span class="tag">自殺防治</span><span class="tag">精神藥理學</span><span class="tag">社區精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148588/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">⏳</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>Posttraumatic stress disorder onset and longitudinal change in biological aging.</h3>
+          <p class="journal-source">Molecular psychiatry &middot; Posttraumatic stress disorder onset and longitudinal change in biological aging.</p>
+          <p>在 12 年追蹤中證實 PTSD 發病會顯著加速生物老化，症狀改善則與老化速率減緩相關，提出預防 PTSD 發病與症狀管理作為干預生物老化的新策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">400 名退伍老兵，於 baseline 與約 12 年後追蹤</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">PTSD 發病/症狀變化</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">新發 PTSD vs. 缺乏 PTSD / 症狀改善 vs. 未改善</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PTSD 發病顯著加速生物老化（DunedinPACE、PC-GrimAge、PC-PhenoAge 皆顯著），症狀改善與老化速率減緩顯著相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">生物老化</span><span class="tag">流行病學</span><span class="tag">精神藥理學</span><span class="tag">老年精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132851/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Disruption of neuronal endocannabinoid metabolism impairs synaptic and cognitive function.</h3>
+          <p class="journal-source">Biological psychiatry &middot; Disruption of neuronal endocannabinoid metabolism impairs synaptic and cognitive function.</p>
+          <p>揭示神經元特異性 MAGL 降解 2-AG 的關鍵角色，神經元 MAGL 抑制導致突觸功能損害與認知衰退，而膠質細胞 MAGL 抑制則產生保護效果，提供細胞類型特異性的內源性大麻諾イド治療靶點。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">具有神經元、膠質特異性 MAGL 刪除的小鼠模型</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">神經元特異性 MAGL 抑制 vs. 膠質細胞特異性 MAGL 抑制</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">神經元 MAGL 刪除 vs. 膠質 MAGL 刪除 / 全局 MAGL 刪除</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">神經元 MAGL 刪除損害突觸與認知，膠質 MAGL 刪除改善突觸完整性，證明細胞類型依存的 2-AG 信號調節功能</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">內源性大麻諾イド</span><span class="tag">認知功能</span><span class="tag">神經科學</span><span class="tag">精神藥理學</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43143165/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>A Contrastive Framework for Modeling Brain Heterogeneity in Precision Mental Health.</h3>
+          <p class="journal-source">Biological psychiatry &middot; A Contrastive Framework for Modeling Brain Heterogeneity in Precision Mental Health.</p>
+          <p>綜述對比學習在精準精神醫學中的應用，闡述其如何透過提取與病理相關的腦-行為個體差異，提升診斷與治療預測的通用性與解釋性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">精準精神醫學研究對象</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">對比學習演算法應用於腦成像數據</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統框架 vs. 對比學習框架</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">展示對比學習在腦結構、功能與治療反應預測中的優勢，作為未來精準精神醫學的方法論基石</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精準精神醫學</span><span class="tag">腦連接</span><span class="tag">對比學習</span><span class="tag">神經科學</span><span class="tag">生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42556688/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">👨‍👦</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Unique Environmental and Familial Influence on Amygdalar Hyperresponsivity in Posttraumatic Stress Disorder: A Discordant Monozygotic Twin Study.</h3>
+          <p class="journal-source">Biological psychiatry &middot; Unique Environmental and Familial Influence on Amygdalar Hyperresponsivity in Posttraumatic stress Disorder: A Discordant Monozygotic Twin Study.</p>
+          <p>透過雙生子設計區分 PTSD 體驗中的獨特環境影響與家族易感性，證明 heightened amygdalar responsivity 同時受環境創傷與遺傳易感性交互作用影響，支持脆弱-壓力模型。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">20 名戰鬥退伍老兵與其同卵兄弟，32 名無 PTSD 者與其同卵兄弟</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">戰鬥創傷暴露 vs. 無創傷對照</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">PTSD 組 vs. 同卵兄弟（無 PTSD） / 未暴露 co-twins vs. 未暴露 co-twins</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">獨特環境影響導致 PTSD 組嗜角負責任增強，家族易感性導致未暴露 co-twins 嗜角活性降低，解析 PTSD 發病之遺傳與環境比重</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">雙生子研究</span><span class="tag">腦成像</span><span class="tag">遺傳學</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42471043/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🏥</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>Mega-Analysis of Structural Brain Imaging in Functional Neurological Disorder.</h3>
+          <p class="journal-source">Biological psychiatry &middot; Mega-Analysis of Structural Brain Imaging in Functional Neurological Disorder.</p>
+          <p>最大規模跨研究 mega-analysis，證實功能性神經系統障礙在預 frontal、運動相關區域有微縮變化，作為潛在的易感標誌或補償機制，而非單純疾病標誌。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">493 名功能性運動/痙攣障礙患者 vs. 564 名健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性 mega-analysis）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">FND 患者 vs. 健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">證實 FND 患者在雙側優越 frontal gyrus、 superior precentral sulcus 等處有皮質薄化，未發現與病程或併併症顯著關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">功能性神經系統障礙</span><span class="tag">結構腦成像</span><span class="tag">mega-analysis</span><span class="tag">神經科學</span><span class="tag">臨床心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42431438/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍷</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Quantifying Ethanol Metabolism by the Human Brain In Vivo with</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>人類星狀細胞氧化酒精產生乙醛的直接證據，重飲者星狀細胞氧化率顯著高於輕飲者，針對酒精相關神經毒性機制的新突破。</p>
+          <div class="card-footer">
+            <span class="tag">酒精使用障礙</span><span class="tag">神經代謝</span><span class="tag">13C-NMR</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148807/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💤</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Negativity Bias, Sleep, and Psychedelic Action: A Unified Model Through Sleep-Dependent Emotional Recalibration.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>提出負向偏見作為 psychedelics 減症機制之一，特別是透過睡眠依賴性情緒重新調節，提供整合情緒調節與藥物作用的新框架。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">睡眠醫學</span><span class="tag">精神藥理學</span><span class="tag">transdiagnostic interventions</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43143166/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Disruption of neuronal endocannabinoid metabolism impairs synaptic and cognitive function.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>神經元特異性 MAGL 抑制損害突觸與認知，膠質細胞 MAGL 抑制則增強，證明內源性大麻諾イド系統的細胞類型依存性調節。</p>
+          <div class="card-footer">
+            <span class="tag">內源性大麻諾イド</span><span class="tag">認知功能</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43143165/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥤</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cognitive regulation and recovery from alcohol use disorder: a neural circuit perspective.</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>比較飲酒線索再評估（pMFG）與匿名戒酒互助活動（AA, aMFG）的神經基礎，提出穩定認知控制可能支撐長期復健。</p>
+          <div class="card-footer">
+            <span class="tag">酒精使用障礙</span><span class="tag">認知治療</span><span class="tag">腦回路</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43139821/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Early life adversity and pregenual ACC glucose metabolism in depression: a longitudinal J-resolved MRS and psychotherapy study.</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>早期逆境與 MDD 於 pgACC 葡萄糖代謝呈診斷特異性關聯，提供潛在生物標誌，但心理治療中代謝變化與症狀改善未顯顯相關。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">早期逆境</span><span class="tag">MRS</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126987/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Beyond the Absence of Distress: Episodic Memory Development and the Missing Half of Child Mental Health.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>論述兒童心理健康需關注 episodic memory 發展而非僅關注 distress 缺失，提出認知發展視角的心理健康定義。</p>
+          <div class="card-footer">
+            <span class="tag">兒少精神醫學</span><span class="tag">認知發展</span><span class="tag">心理健康定義</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43009222/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚫</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Impact of Fasting on Cortical Excitability and Affective Symptoms: A Randomized Clinical Trial.</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>水禁食 48-72 小時顯著增強皮質興奮性（1/f 指數降低）與輔助性白質變化，揭示代謝調節對情緒與皮質 excitability 的影響。</p>
+          <div class="card-footer">
+            <span class="tag">代謝調節</span><span class="tag">皮質 excitability</span><span class="tag">隨機對照試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123564/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Exploring Dose-Response Relationships in Transcranial Direct Current Stimulation Studies: Insights From Electric Field Simulations.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>tDCS 電場強度對認知結果的影響分析，支撐左 DLPFC 高電場與較慢認知衰退相關，為 tDCS 參數優化提供理論依據。</p>
+          <div class="card-footer">
+            <span class="tag">tDCS</span><span class="tag">電場</span><span class="tag">認知衰退</span><span class="tag">老年精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43085913/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Stress-Related Psychopathology Shapes Episodic Memory Development in Youth: Network-Level Brain Predictors and Relations With Early-Life Stress.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>壓力相關心理病理是青少年 episodic memory 改善的主要預測者，特定腦連接網絡可預測 memory 發展軌跡，早期逆境透過連接變化影響 memory。</p>
+          <div class="card-footer">
+            <span class="tag">早期逆境</span><span class="tag">episodic memory</span><span class="tag">腦連接</span><span class="tag">發展心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42595245/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Multifrequency Electroencephalography Connectomics Uncovers Insula-Network Subtypes in Somatic Symptom Disorder.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>利用多頻 EEG connectomics 與對比學習識別 SSD 3 種亥 subtypes，insula 作為橫斷網絡枢軸，提供精準精神醫學分層的新方法。</p>
+          <div class="card-footer">
+            <span class="tag">somatic symptom disorder</span><span class="tag">EEG connectomics</span><span class="tag">精準精神醫學</span><span class="tag">insula network</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42526677/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Potential of Neurosteroids for Precision Medicine in Psychiatry.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>回顧 neurosteroid 在精神病學中的應用，特別是 postpartum depression，強調需要生物標誌來識別適合人群，提出 neurosteroidogenisis capacity 作為潛在生物標誌。</p>
+          <div class="card-footer">
+            <span class="tag">neurosteroids</span><span class="tag">生物標誌</span><span class="tag">精準醫療</span><span class="tag"> postpartum depression</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42480802/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎯</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Takeda G Protein-Coupled Receptor 5 Orchestrates Anxiolysis by Enhancing Anterior Paraventricular Thalamic Nucleus Glutamatergic Neuronal Activity to Engage Distinct Downstream Circuits.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>TGR5 在前顳核 glutamatergic 神經元中調節焦慮，透過 cAMP/PKA/Cav3.1 通路增強突釋 glutamate，提供新的焦慮症治療靶點。</p>
+          <div class="card-footer">
+            <span class="tag">焦慮症</span><span class="tag">腦神經回路</span><span class="tag">TGR5</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42409151/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Unique Environmental and Familial Influence on Amygdalar Hyperresponsivity in Posttraumatic stress Disorder: A Discordant Monozygotic Twin Study.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>同卵雙生子研究證明 PTSD 嗜角負責任增強同時受獨特環境創傷與家族易感性雙重影響，支撐脆弱-壓力模型。</p>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">雙生子研究</span><span class="tag">遺傳學</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42471043/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👧‍👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cross-generational familial association of adverse childhood experiences in families with parental schizophrenia or bipolar disorder and population-based controls: The Danish High Risk and Resilience Study - VIA 11.</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>家庭跨代情感虐待風險獨立於親親精神分裂/雙相症狀，提低成本創傷篩檢在高危兒童中的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">創傷篩檢</span><span class="tag">跨代遺傳</span><span class="tag">高危族群</span><span class="tag">精神分裂症</span><span class="tag">雙相情緒障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122667/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Adapting the Psychotic Symptom Rating Scales (PSYRATS)-Voices subscale to assess hallucinations in other modalities.</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>擴展 PSYRATS 至多模態 hallucinations 評估量表（HOMS），解決審評者僅關注語言幻聽的局限，提升精神病症狀評估的全面性。</p>
+          <div class="card-footer">
+            <span class="tag">精神病</span><span class="tag">多模態幻聽</span><span class="tag">評估量表</span><span class="tag">臨床量具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43121271/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🆘</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Reaching out to people experiencing acute suicidal crises.</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>關於急性自殺危機人群介入的觀點文章，內容為空，作為提醒關注自殺防治議題。</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">危機介入</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126173/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Brief and remotely delivered psychosocial interventions for people with serious mental health problems and a recent suicidal crisis in the UK (RAPID trial): an adaptive, multi-arm, multi-stage, randomised controlled trial.</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>RAPID trial 評估三種遠端心理社群介入（SAFETEL, PREVAIL, BrighterSide）在減少精神科住院方面的效果，證實遠端介入在 suicidal crisis 管理中具有潛力。</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">心理社群介入</span><span class="tag">遠端治療</span><span class="tag"> randomised controlled trial</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126172/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Trends in Adolescent Major Depressive Episodes and Receipt of Treatment.</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>青少年 major depressive episode 與治療獲取趨勢的流行病學描述，提供近期人口層面的心理健康服務利用模式資訊。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">兒少精神醫學</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123582/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Mitochondrial Complex I in Schizophrenia.</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>PET 研究證實腦複合體 I 功能在精神分裂症患者中降低，與認知障礙相關，透過 methylene blue 繞過可能調節腦活動，為精神分裂症認知治療提供新靶點。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">mitochondrial</span><span class="tag">PET</span><span class="tag">認知功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123580/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Cross-disorder convergence of cortical thickness alterations across neuropsychiatric conditions.</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>見 top_picks 第 1 篇，此處為重複項，略</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">精神分裂症</span><span class="tag">雙相情緒障礙</span><span class="tag">跨性群精神醫學</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148808/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">精神分裂症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">雙相情緒障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">焦慮症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">PTSD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">強迫症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒少精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自閉症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">精神藥理學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:58%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">疼痛管理</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">解離症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社區精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跨文化精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">跨性群精神病理</span><span class="keyword">代謝神經科學</span><span class="keyword">精準精神醫學</span><span class="keyword">PTSD 與老化</span><span class="keyword">腦成像生物標誌</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/Psychiatry-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
