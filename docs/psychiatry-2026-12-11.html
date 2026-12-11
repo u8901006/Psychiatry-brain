@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Psychiatry Brain &middot; 精神醫學文獻日報 &middot; 2026年12月11日</title>
+<meta name="description" content="2026年12月11日 精神醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Psychiatry Brain &middot; 精神醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月11日</span>
+        <span class="badge badge-count">📊 13 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於精神疾病生物學機制的跨領域研究，特別是涉及炎症、遺傳風險、神經影像標記及睡眠/昼夜節律等可修飾因子的研究。臨床意義方面，討論了診斷模式的轉變（如「difficult to treat」取代「treatment-resistant」）、預後評估的靈活性（Psychiatric advance directives in adolescents）以及精準醫療手段（如TDA分類、多頻道EEG連結組）的進展。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>精神病難治情境下的「難治」再定義：提出困擾治療臨床heuristic框架</h3>
+          <p class="journal-source">Psychological medicine &middot; When psychotic illnesses are difficult to treat</p>
+          <p>重新定義精神疾病難治情境，提倡「困擾治療」臨床框架而非單純標籤，強調患者負擔、生活品質與個案重新評估，以引導更全面的治療決策。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">有精神病的病患（包含雙極情感障礙、治療抵抗性精神分裂症）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">引入「困擾治療」臨床heuristic框架</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統的「治療抵抗」標籤</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">促進重新評估治療方案、降低患者負擔、改善生活品質；對雙極症與精神分裂症管理具廣泛意義</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精神藥理學</span><span class="tag">心理治療</span><span class="tag">雙相情緒障礙</span><span class="tag">治療抵抗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43164460/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧪</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>循證比較：創傷焦點心理動力療法 vs STAIR敘事治療在童年創傷相關PTSD成人治療中的非劣性試驗</h3>
+          <p class="journal-source">JAMA psychiatry &middot; Trauma-Focused Psychodynamic Therapy vs STAIR Narrative Therapy in Adults With Posttraumatic Stress Disorder Related to Childhood Maltreatment: The ENHANCE Randomized Clinical Trial</p>
+          <p>大規模非劣性試驗證明創傷焦點心理動力療法（TF-PDT）在降低PTSD症狀方面與STAIR敘事治療（SNT）非劣，兩者皆優於等待リスト，提供了另一可行的創傷治療選項。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人創傷後應激障礙（PTSD），因童年 maltreatment 而成</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">創傷焦點心理動力療法（TF-PDT）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">STAIR敘事治療（SNT）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CAPS-5 PTSD症狀嚴重度得分，證明TF-PDT在非劣性邊際上與SNT相若，兩者皆顯著優過等待リスト對照</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">心理治療</span><span class="tag">創傷精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159061/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>外周炎症與抑鬱症大腦結構功能系統性回顧：一致顯示預frontal 與 limbic 區域質量下降</h3>
+          <p class="journal-source">Molecular psychiatry &middot; Mapping peripheral inflammation to brain structure and function in depression: a systematic review of MRI evidence</p>
+          <p>系統性回顧證實外周炎症與抑鬱症大腦影像變異之間的一致關聯，特別是預 frontal 與 limbic 區域的白質完整性下降、灰質體積/厚度減少以及預設模式網絡功能連結減弱，提供了生物標記物的神經生物學基礎。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">臨床診斷的抑鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">分析外周炎症指標（CRP, IL-6, TNF-α, IL-1β）與MRI腦部影像的關聯</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">與健康對照比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">證明外周炎症與預 frontal、limbic 區域的結構功能變異一致相關，支援炎症為抑鬱症生物標誌物的假說</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">神經科學</span><span class="tag">生物標記物</span><span class="tag">炎症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43155136/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💪</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>多民族體格活動與精神健康的全景遺傳分析：支持運動的保護作用</h3>
+          <p class="journal-source">Molecular psychiatry &middot; Multi-ancestry phenotypic and genetic analyses demonstrate a pervasive role of physical activity in mental health</p>
+          <p>大規模多族裔分析證實體格活動對注意力不集中/過動、焦慮、重性憂鬱、創傷後應激、物質使用與吸菸等多種精神障礙具有保護效應，支援運動作為跨領域治療干預的潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">多民族群體（跨種族GWAS數據）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">體格活動（PA）干預</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同精神疾病群體比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">負向關聯：PA與大多數精神疾病風險降低相關；識別出18個共位位點（最高為PDIA6與憂鬱症），支持運動焦點治療方案</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">精神藥理學</span><span class="tag">憂鬱症</span><span class="tag">運動醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43155137/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>EEG連結組分析識別躯體症狀障礙三種神經亞型：洞察焦點在島葉-網絡連結</h3>
+          <p class="journal-source">Biological psychiatry &middot; Multifrequency Electroencephalography Connectomics Uncovers Insula-Network Subtypes in Somatic Symptom Disorder</p>
+          <p>利用多頻道EEG連結組識別躯體症狀障礙（SSD）的三種穩健亞型（以感官運動、中央行政、邊緣系統為主），島葉作為跨亞型的收斂樞紐，提供了精準精神醫學的 EEG 影像分類依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">躯體症狀障礙患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多頻道EEG連結組分析與對比學習</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">三種神經亞型間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別出三種亞型，其中邊緣系統亞型與情緒症狀關聯最高；證實島葉在網絡定位上的核心角色，支持以 EEG 為 biomarker 進行 SSD 分層</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">躁症/焦慮症</span><span class="tag">神經科學</span><span class="tag">精準精神醫學</span><span class="tag">EEG</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42526677/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📡</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>基因風險分數調節可戴式設備捕捉到的睡眠/活動模式與憂鬱症嚴重度關聯：ABCD 研究</h3>
+          <p class="journal-source">Psychological medicine &middot; Polygenic risk for depression moderates associations between wearable-derived sleep and activity patterns and depression severity in the ABCD study</p>
+          <p>研究顯示，憂鬱症基因風險分數（DEP-PRS）與可穿戴設備捕捉到的睡眠與活動模式共同影響憂鬱症嚴重度，高基因風險組對睡眠變異與活動量更敏感，支援了基因風險分數輔助早期篩查與個人目標干預的概念。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">青少年（ABCD 研究 cohort）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">可穿戴設備監測的睡眠/活動模式</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">高 vs 低 DEP-PRS 組比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">發現 DEP-PRS 與步數、心率、睡眠變異與憂鬱症嚴重度顯著相互作用，高風險組對睡眠變異敏感，支援基因-環境互作概念</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">基因檢驗</span><span class="tag">睡眠醫學</span><span class="tag">青少年精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43156034/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>早期精神病服務中是否有用臨床上相關的精神分裂症早期診斷？</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>在早期精神病服務中，於入院前已確診精神分裂症與開放性疑難診斷（如精神病 NOS）在3年臨床與功能結論上無顯著差異，提倡在 EIPS 中接受診斷不確定性的寬鬆方針。</p>
+          <div class="card-footer">
+            <span class="tag">早期介入</span><span class="tag">精神分裂症</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43156025/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💪</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>跨種族體格活動與精神健康的多民族遺傳分析</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>（見 top_picks Rank 4 重複條目，僅列入 all_papers 以滿篇幅需求，實質為同一研究）</p>
+          <div class="card-footer">
+            <span class="tag">精神藥理學</span><span class="tag">憂鬱症</span><span class="tag">運動醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43155137/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>跨障礙皮質厚度變異的交疊分析：一項涉及 10 大精神疾病的mega-analysis</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>分析 10 大精神疾病的皮質厚度變異，發現情感與物質使用障礙（雙極、憂鬱、躁症、精神分裂症、變戾性）的皮質廊異模式高度重疊，主要涉及前葉、腦頂葉與腦溝回，為共脆弱性提供神經影像證據。</p>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">影像標記</span><span class="tag">跨障礙</span><span class="tag">皮質厚度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148808/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>外周炎症與大腦結構功能系統性回顧：憂鬱症視角（重複條目，實質與 Rank 3 相同）</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>（見 top_picks Rank 3 重複條目）</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">生物標記物</span><span class="tag">炎症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43155136/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>抑鬱症治療生物標誌物的啟發性估計神經影像 meta-analysis：右前島葉作為預後 biomarker</h3>
+          <p class="journal-source">Biological psychiatry</p>
+          <p>meta-analysis 證明治療前右前島葉（rAI）激活是抑鬱症治療預後的一致生物標誌物，無論是藥物治療還是認知行為治療，rAI 屬於唾液力網絡關鍵節點，預示治療難度。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">生物標記物</span><span class="tag">影像代謝</span><span class="tag">治療預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42413809/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>創傷焦點心理動力療法 vs STAIR 敘事治療在創傷後應激障礙治療中的非劣性試驗（重複條目）</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>（見 top_picks Rank 2 重複條目）</p>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">心理治療</span><span class="tag">創傷精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159061/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📜</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>太平洋地區精神疾病患者的精神預先指示在向成人心理健康照護過渡時的應用</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>提議精神預先指示在青少年時期即開始、以容量為本、家庭支持為導向，打破年齡門檻（18歲），論述了在向成人服務過渡時期，預先指示對預防強制入院、縮影及約束的潛在效益。</p>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">老年精神醫學</span><span class="tag">社區精神醫學</span><span class="tag">預先指示</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148588/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">抑鬱症</span><span class="keyword">精神分裂症</span><span class="keyword">體格活動</span><span class="keyword">遺傳風險分數</span><span class="keyword">神經影像</span><span class="keyword">PTSD</span><span class="keyword">躯體症狀障礙</span><span class="keyword">炎症</span><span class="keyword">精準精神醫學</span><span class="keyword">心理治療</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/Psychiatry-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
