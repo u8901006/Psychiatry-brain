@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Psychiatry Brain &middot; 精神醫學文獻日報 &middot; 2026年12月18日</title>
+<meta name="description" content="2026年12月18日 精神醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Psychiatry Brain &middot; 精神醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月18日</span>
+        <span class="badge badge-count">📊 18 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於三大關鍵議題：1) 以中國為背景的精神科住院後自殺預防模塊化介入研究，探討每月 vs 每週觸點的效能差異；2) 種族歧視與妄想之間的系統性關聯，強調年齡與結構性因素的調節作用；3) 幾種重大精神疾病（統合症譜系、ADHD、憂鬱症）的腦影像與生物學標誌物。臨床實踐面向的新知包括：如何在資源有限情況下優化隨訪頻率、評估種族創傷對精神病變項的影響，以及精準精神醫學中腦回路與分子標誌物的進展。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>住院後自殺意念的自適應簡接介入：順序多重指派隨機對照研究</h3>
+          <p class="journal-source">Psychological medicine &middot; Adaptive brief contact interventions for suicide ideation after psychiatric hospitalization: a sequential multiple assignment randomized trial.</p>
+          <p>在中國精神科住院後，每月與每週的手機訊息介入對自殺意念無顯著差異，但根據自殺風險變化動態調整介入頻率可能更具彈性與延展性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">出院後接受精神科治療的成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">手機傳遞的簡接介入（每月 vs 每週）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同觸點頻率比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">自殺意念變化（BSI-CV）與相關連結尺度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">精神科急症</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202441/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🌏</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>種族歧視與妄想的系統性評述與Meta分析</h3>
+          <p class="journal-source">Psychological medicine &middot; The association between ethnoracial discrimination and paranoia: A systematic review and meta-analysis.</p>
+          <p>種族歧視與妄想呈中正向相關（r=0.37），年齡為顯著調節因子，提示老年族群可能更易受歧視影響，並透過自我認知、社會歸屬感等中介機制影響精神症狀。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般或臨床人群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">種族歧視暴露</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無或不同強度暴露</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">妄想症狀嚴重程度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精神病症狀</span><span class="tag">種族/文化</span><span class="tag">創傷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202430/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>阿片藥物選擇與代謝風險：證據解讀</h3>
+          <p class="journal-source">The lancet. Psychiatry &middot; Antipsychotic choice and metabolic risk: interpreting the evidence.</p>
+          <p>整理抗精神病藥物代謝風險的現有證據，協助臨床醫師在選擇藥物時平衡有效性與代謝副作用，特別是對久服患者的長期健康管理。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">精神分裂症/双相情緒障礙患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">不同抗精神病藥物</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">代謝風險比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">代謝參數變化（体重、血糖、脂質）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精神藥理學</span><span class="tag">代謝症候群</span><span class="tag">臨床指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103413/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔍</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>精神病患者認知、負面症與現實功能之間關係的網絤分析</h3>
+          <p class="journal-source">Psychological medicine &middot; Disentangling domain-specific associations between negative symptoms, cognition, and real-world functioning in clinical high risk for psychosis: findings from the AMP® SCZ program.</p>
+          <p>在臨床高危精神病人群中，情緒辨識與社交功能、執行功能與角色功能呈獨立關聯，提示社交認知訓練與動機提升可能為改善社交與角色功能的獨特目標。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">臨床高危精神病(CHR)個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知與社交介入比較</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同認知域訓練</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">社交與角色功能表現</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">認知</span><span class="tag">負面症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182228/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-low">低实用性</span>
+          </div>
+          <h3>產前應激誘發抑鬱行為透過大鼠胳 ventral hippocampus  GALR2 表觀遺傳 repression 實現</h3>
+          <p class="journal-source">Molecular psychiatry &middot; Prenatal stress induces depression-like behaviors through epigenetic repression of galanin type 2 receptor in the ventral hippocampus of offspring rats.</p>
+          <p>產前應激透過胚胎腦部 GALR2 的 DNA メチル化抑制誘導後代抑鬱樣行為，提供了一條以表觀遺傳為靶點的壓力相關抑鬱新機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">大鼠後代（性別特異）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">產前應激模型</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腦內 GALR2 表達與抑鬱行為關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">表觀遺傳</span><span class="tag">抑鬱</span><span class="tag">產前環境</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43199634/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📉</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>統合症譜系物質使用對長期預後的影響：系統性評述與Meta分析</h3>
+          <p class="journal-source">Psychological medicine &middot; Substance use and long-term outcomes of schizophrenia spectrum disorders: A systematic review and meta-analysis.</p>
+          <p>物質使用（特別是大麻）與統合症譜系疾病的負面預後顯著相關，包括正症惡化、負症惡化、住院率上升、社會功能與就業結果差，強化了二次預防的重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">統合症譜系障礙患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">物質使用暴露</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無物質使用或不同物質</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">臨床症狀、住院、社會功能、就業結論</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">統合症譜系</span><span class="tag">物質使用</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182231/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>難治性抑鬱症中正念認知療法的負面效應評估</h3>
+          <p class="journal-source">JAMA psychiatry &middot; An evaluation of negative effects of mindfulness-based cognitive therapy in difficult-to-treat depression: Deteriorations, symptom exacerbations, and unwanted effects in the RESPOND trial.</p>
+          <p>在難治性抑鬱症中，MBCT 導致嚴重惡化的比例極低（≤2%），但治療相關的不良事件頻率高達 70.3%，提醒在應用時需密切監測個體差異與不良事件累積影響。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">難治性抑鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">正念認知療法（MBCT）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規治療（TAU）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">臨床惡化率、不良事件發生率與情緒變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">抑鬱症</span><span class="tag">心理治療</span><span class="tag">安全性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43170295/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>阿片藥物選擇與代謝風險：證據解讀</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>整理抗精神病藥物代謝風險的現有證據，協助臨床醫師在選擇藥物時平衡有效性與代謝副作用，特別是對久服患者的長期健康管理。</p>
+          <div class="card-footer">
+            <span class="tag">精神藥理學</span><span class="tag">代謝症候群</span><span class="tag">臨床指南</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103413/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌏</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>種族歧視與妄想的系統性評述與Meta分析</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>種族歧視與妄想呈中正向相關（r=0.37），年齡為顯著調節因子，提示老年族群可能更易受歧視影響，並透過自我認知、社會歸屬感等中介機制影響精神症狀。</p>
+          <div class="card-footer">
+            <span class="tag">精神病症狀</span><span class="tag">種族/文化</span><span class="tag">創傷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202430/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>早期採用 Medicare 行為健康強化門診福利</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>探討 Medicare BHIOP 福利的早期採用情形與成效，提供關於慢性精神疾病患者門診強化服務可及性的新數據。</p>
+          <div class="card-footer">
+            <span class="tag">醫療制度</span><span class="tag">服務可及性</span><span class="tag">報償</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43197453/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>認知與負面症在臨床高危精神病中的域特異關係網絤分析</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>在臨床高危精神病人群中，情緒辨識與社交功能、執行功能與角色功能呈獨立關聯，提示社交認知訓練與動機提升可能為改善社交與角色功能的獨特目標。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">認知</span><span class="tag">負面症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182228/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>統合症譜系物質使用對長期預後的影響：系統性評述與Meta分析</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>物質使用（特別是大麻）與統合症譜系疾病的負面預後顯著相關，包括正症惡化、負症惡化、住院率上升、社會功能與就業結果差，強化了二次預防的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">統合症譜系</span><span class="tag">物質使用</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43182231/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>住院後自殺意念的自適應簡接介入：順序多重指派隨機對照研究</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p>在中國精神科住院後，每月與每週的手機訊息介入對自殺意念無顯著差異，但根據自殺風險變化動態調整介入頻率可能更具彈性與延展性。</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">精神科急症</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202441/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>難治性抑鬱症中正念認知療法的負面效應評估</h3>
+          <p class="journal-source">JAMA psychiatry</p>
+          <p>在難治性抑鬱症中，MBCT 導致嚴重惡化的比例極低（≤2%），但治療相關的不良事件頻率高達 70.3%，提醒在應用時需密切監測個體差異與不良事件累積影響。</p>
+          <div class="card-footer">
+            <span class="tag">抑鬱症</span><span class="tag">心理治療</span><span class="tag">安全性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43170295/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>產前應激誘發抑鬱行為透過大鼠胳 ventral hippocampus  GALR2 表觀遺傳 repression 實現</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>產前應激透過胚胎腦部 GALR2 的 DNA メチル化抑制誘導後代抑鬱樣行為，提供了一條以表觀遺傳為靶點的壓力相關抑鬱新機制。</p>
+          <div class="card-footer">
+            <span class="tag">表觀遺傳</span><span class="tag">抑鬱</span><span class="tag">產前環境</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43199634/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>注意力缺陷及過活動症的皮質下功能連結變異與分子相關性</h3>
+          <p class="journal-source">Psychological medicine</p>
+          <p> meta分析顯示 ADHD 於不同年齡組在皮質下連結模式上存在差異，並與神經遞遛物質與基因表現空間分佈相關，豐富了 ADHD 神經生物學的理解。</p>
+          <div class="card-footer">
+            <span class="tag">ADHD</span><span class="tag">神經科學</span><span class="tag">功能連結</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202413/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📜</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神預先指示在向成人心理健康照護過渡中的應用</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>提出發展基於能力、家庭支援、公平導向、可撤銷發展途徑的精神預先指示制度，以填補青少年時期至成人服務過渡時的規劃真空，特別是在強制入院與家庭介入頻繁發生的階段。</p>
+          <div class="card-footer">
+            <span class="tag">精神預先指示</span><span class="tag">服務過渡</span><span class="tag">法律/倫理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148588/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗣️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>在 UK 難治聽覺幻覺成年人中測試對話式治療：Talking with Voices-II RCT</h3>
+          <p class="journal-source">The lancet. Psychiatry</p>
+          <p>對話式治療（TwV）在個人復原與臨床結果上優於常規治療，證明以聲音為對象的對話可作為持久聽覺幻覺的有效輔介介入。</p>
+          <div class="card-footer">
+            <span class="tag">聽覺幻覺</span><span class="tag">心理治療</span><span class="tag">個人復原</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43008764/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">統合症譜系</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:80%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">表觀遺傳</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">種族/文化因素</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">代謝/藥物</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">個人復原</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">精神醫學</span><span class="keyword">循證醫學</span><span class="keyword">臨床實踐</span><span class="keyword">自殺防治</span><span class="keyword">種族歧視</span><span class="keyword">抗精神病藥物</span><span class="keyword">正念治療</span><span class="keyword">表觀遺傳</span><span class="keyword">ADHD</span><span class="keyword">統合症譜系</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/Psychiatry-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
